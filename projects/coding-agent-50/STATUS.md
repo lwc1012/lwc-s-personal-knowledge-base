@@ -1,33 +1,38 @@
 # CodePilot · 项目状态
 
-**接续位置：D01 待开始。** 已有学习计划和验收工具，尚未收到项目代码、测试输出或任何一天的验收记录。请勿根据日历日期推进完成天数。
+**D01 进行中，未做整日验收。D02 未开始。** 下次学习为北京时间 2026-12-16 09:00，先从 CP-001-B 接续。每次只带一个小步骤，学习者自己写代码，核对结果后再继续。
 
 ## 目标与完成条件
 
-分 50 天开发本机 Python 代码修复助手。最终用可复现的定位、提案、审批、隔离测试、异常恢复和对照评测说明工程取舍。每日完成两道 Hot 100 和一次答辩，按[严格验收标准](Coding-Agent-50.md#严格验收标准)评分。
+按[手册](Coding-Agent-50.md)用 50 天开发 Python 代码修复助手。近期目标是能创建、查询任务，清楚区分任务状态与模型决定。两天分别按[验收标准](Coding-Agent-50.md#严格验收标准)核验证据，达到 85 分且核心行为通过才能记为合格。
 
 ## 最近更新
 
-2026-12-14 · 知识库分支 `project-coding-agent-50`，起点 `main@147364d`。入口为[学习手册](Coding-Agent-50.md)、[打卡页](Coding-Agent-50.html)和[跨设备接续说明](START.md)。独立代码仓库尚未提供。
+2026-12-16 凌晨收工 · 知识库分支 `project-coding-agent-50` · [换设备与接手说明](START.md) · [打卡页](Coding-Agent-50.html)。下文应用文件均相对独立的 CodePilot 根目录。应用本地分支 `main`，最近提交 `6bd13a3` 只有初始化骨架及依赖。**`app/main.py` 的接口实现尚未提交，应用仓库未配置远端。** 换机可用[笔记里的接口示例](../../knowledge/fastapi/request-validation.md)恢复这个练习起点。
 
 ## 已完成与验证
 
-- **已整理**　手册按 D01–D50 编排，打卡页支持本地保存、导出、导入和复制验收汇报。资料准备不计作项目开发完成。
-- **已验证**　逐天核对 500 项任务、每天 360 分钟、100 个不同题号和 50 组工单及参考解。Chrome 158 的两个独立浏览器环境完成进度导出、导入、刷新复查和无效备份拒绝测试，见[迁移笔记](../../knowledge/html/local-progress-transfer.md)。
-- **学习验收**　暂无已通过的天数或刷题证据。后续在此记录 D 编号、提交、实际测试、答辩结果、两题状态及复验项。只记录可公开的摘要。
+- **已实现**　虚拟环境、Git 初始化、23 条依赖记录，`app/main.py` 内的三个 GET 接口和带请求模型的 `POST /runs`。已练习 Uvicorn 热重载、Swagger 与 curl。
+- **已验证**　用本地 FastAPI TestClient 复查，`GET /`、`/health`、`/agent` 均为 200，`GET /abc` 为 404，`POST /agent` 为 405，允许 GET。任务请求 6 个基础用例依次为 200、422、422、200、422、422，2000 字符通过，2001 字符被拒。见[输入与输出](../../knowledge/fastapi/request-validation.md)。
+- **尚未达标**　创建接口只回显 `message` 和去空白后的 `goal`，未生成 ID，未保存、执行或修复任务。此次为临时复查，尚无提交的自动化测试。
 
 ## 决定及原因
 
-先用固定脚本验证调用流程，再接真实模型，分开统计两种运行的结果。选用 Python 3.12、FastAPI、SQLite 与 pytest 作为计划技术栈，通过同一个自建商店样例并行学习后端和 Agent。手写核心循环，遇到问题再对照框架。
+先用固定模型隔离 API、工具和真实推理，避免将回放算成模型效果。保留运费样例的预期失败，与平台测试分开统计。先核对已完成的工作，跳过重复安装。
 
 ## 阻塞与待验证
 
-应用测试、真实模型调用、隔离运行与效果评测均未运行。尚无依赖清单证明实际安装版本。打卡页的私人进度和原平台 09:00 提醒不随仓库同步。
+- `app/agent.py`、`tests/test_runs.py`、`tests/test_agent.py`、`examples/shop/shipping.py` 与 `test_shipping.py` 均为空。pytest 两组测试未运行，真实模型与隔离执行未验证。
+- D01 两道算法题未收到结果，D01 与 D02 均未评分。下次先确认，不把无记录算成未通过。TestClient 出现依赖弃用警告，当前请求仍可执行，见笔记。
 
-## 下一步
+## 下一步 · 12 月 16 日合并安排（360 分钟）
 
-打开[手册 D01](Coding-Agent-50.md#d01)，先读请求模型与接口测试。在独立项目目录按手册建立环境，写 `POST /runs` 与 `tests/test_runs.py`，验证有效请求返回 202、空白输入返回 422。另建 `examples/shop` 的运费边界样例，保留 99 元这一处预期失败，提交两组输出再申请验收。
+1. **[D01](Coding-Agent-50.md#d01) · 100 分钟**　20 分钟读 [uuid4](https://docs.python.org/zh-cn/3.12/library/uuid.html#uuid.uuid4) 和接口测试。40 分钟在 `create_run()` 内每次生成 UUID，加响应模型、`queued`、202，验证连续同参两次 ID 不同、无效返回 422。40 分钟写运费样例和固定模型。98、99、100 三项应仅 99 失败，`ScriptedModel.next` 只提出读取 `shipping.py`，不实际执行。
+2. **[D02](Coding-Agent-50.md#d02) · 120 分钟**　20 分钟学模型与判别联合。50 分钟写 Run、RunStatus、内存仓库、按 ID 查询和 404，限制终态回退。50 分钟用 `kind` 区分 ToolCall、Final、Stop，拒绝缺路径和未知类型。
+3. **联调 · 30 分钟**　验证 3 个合法决定、2 个无效响应和 1 次终态回退，错误输入不得改变状态。分开跑 `python -m pytest tests -q` 与 `python -m pytest examples/shop -q`，留存两组输出。
+4. **Hot 100 · 80 分钟**　先核对 D01 的 1、49，接着做 D02 的 128、283。前两题已完成则后两题各 40 分钟。四题均待做则每题限时 20 分钟，未独立解决的如实记录。
+5. **最后验收 · 30 分钟**　分别核对两天证据。先问 202 被误报为修复完成，再问迟到的 running 事件覆盖终态。先独立回答再给方案与复验要求。若超时则保留实际断点，不虚报完成。
 
 ## 相关知识
 
-[离线打卡页如何跨电脑保留记录](../../knowledge/html/local-progress-transfer.md) · [知识库协作规则](../../AGENTS.md)
+[FastAPI 请求校验与路由诊断](../../knowledge/fastapi/request-validation.md) · [Git 暂存快照](../../knowledge/git/staged-snapshot.md) · [打卡记录迁移](../../knowledge/html/local-progress-transfer.md) · [协作规则](../../AGENTS.md)
