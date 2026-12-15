@@ -12,7 +12,7 @@
 
 ## 换电脑
 
-1. 在旧电脑打卡页点“导出进度”，把 `Coding-Agent-progress.json` 通过私人渠道带走。备份可能含复盘笔记，不放进这个公开仓库。项目代码若已在独立仓库开发，另行保存代码、分支和未提交修改。
+1. 在旧电脑打卡页点“导出进度”，把 `Coding-Agent-progress.json` 通过私人渠道带走。备份可能含复盘笔记，不放进这个公开仓库。在应用目录运行 `git status --short --branch`，单独保存未推送的修改。
 2. 在新电脑下载[该分支的 ZIP](https://github.com/lwc1012/lwc-s-personal-knowledge-base/archive/refs/heads/project-coding-agent-50.zip) 并解压，或在空目录执行以下命令。
 
 ```sh
@@ -23,6 +23,19 @@ git status --short --branch
 
 3. 用浏览器打开 `projects/coding-agent-50/Coding-Agent-50.html`，点击“导入进度”，核对已完成项、笔记和两题结果。导入会覆盖当前浏览器内的记录，有旧记录请先导出。没有 JSON 时仍可依据 [STATUS.md](STATUS.md) 继续，但无法从 Git 恢复未同步的勾选和私密笔记。
 4. 按状态页选择天数。“回到今天”只按北京时间定位课表。若更换工具时进度落后，先完成待复验项，再接下一课。
+
+## 恢复应用源码
+
+登录具有[私有应用仓库](https://github.com/lwc1012/CodePilot)读取权限的 GitHub 账号。在知识库目录之外另开终端执行以下命令，避免嵌套仓库。
+
+```sh
+git clone --branch main https://github.com/lwc1012/CodePilot.git
+cd CodePilot
+git log -1 --oneline
+git status --short --branch
+```
+
+核对 [STATUS.md](STATUS.md) 的代码提交，按手册重建虚拟环境，在该环境下执行 `python -m pip install -r requirements.txt`。如果新 AI 无法访问私有仓库，可在本地打开克隆目录，或仅提供本次任务需要的脱敏文件。不要把令牌发给 AI。
 
 ## 每次收工
 

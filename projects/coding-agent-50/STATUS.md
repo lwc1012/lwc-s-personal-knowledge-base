@@ -8,7 +8,7 @@
 
 ## 最近更新
 
-2026-12-16 凌晨收工 · 知识库分支 `project-coding-agent-50` · [换设备与接手说明](START.md) · [打卡页](Coding-Agent-50.html)。下文应用文件均相对独立的 CodePilot 根目录。应用本地分支 `main`，最近提交 `6bd13a3` 只有初始化骨架及依赖。**`app/main.py` 的接口实现尚未提交，应用仓库未配置远端。** 换机可用[笔记里的接口示例](../../knowledge/fastapi/request-validation.md)恢复这个练习起点。
+2026-12-16 凌晨收工 · 知识库分支 `project-coding-agent-50` · [换设备与接手说明](START.md) · [打卡页](Coding-Agent-50.html)。下文应用文件均相对[私有应用仓库 CodePilot](https://github.com/lwc1012/CodePilot) 根目录。分支 `main` 已推送并跟踪 `origin/main`，远端提交 [85cd73d](https://github.com/lwc1012/CodePilot/commit/85cd73dabbc0fe42847770d86e21e700ac4b6ae8) 包含 [app/main.py](https://github.com/lwc1012/CodePilot/blob/85cd73dabbc0fe42847770d86e21e700ac4b6ae8/app/main.py)，保留初始化提交 `6bd13a3`。已用 `git ls-remote` 核对远端，工作区干净。
 
 ## 已完成与验证
 
